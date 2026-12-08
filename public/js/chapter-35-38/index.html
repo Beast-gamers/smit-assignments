@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment 35-38</title>
+</head>
+<body>
+<script>
+
+function showDateTime() {
+    var currentDate = new Date();
+    console.log(currentDate);
+}
+
+showDateTime();
+
+
+function greetUser(firstName, lastName) {
+    var fullName = firstName + " " + lastName;
+    console.log("Hello " + fullName);
+}
+
+var firstName = prompt("Enter your first name:");
+var lastName = prompt("Enter your last name:");
+
+greetUser(firstName, lastName);
+
+
+function addNumbers(num1, num2) {
+    return num1 + num2;
+}
+
+var num1 = +prompt("Enter first number:");
+var num2 = +prompt("Enter second number:");
+
+console.log("Sum: " + addNumbers(num1, num2));
+
+
+function calculator(num1, num2, operator) {
+    if (operator === "+") {
+        return num1 + num2;
+    }
+    else if (operator === "-") {
+        return num1 - num2;
+    }
+    else if (operator === "*") {
+        return num1 * num2;
+    }
+    else if (operator === "/") {
+        return num1 / num2;
+    }
+    else if (operator === "%") {
+        return num1 % num2;
+    }
+    else {
+        return "Invalid operator";
+    }
+}
+
+var num1 = +prompt("Enter first number:");
+var num2 = +prompt("Enter second number:");
+var operator = prompt("Enter operator (+, -, *, /, %):");
+
+console.log("Result: " + calculator(num1, num2, operator));
+
+
+function square(number) {
+    return number * number;
+}
+
+var number = +prompt("Enter a number to calculate its square:");
+
+console.log("Square: " + square(number));
+
+
+function factorial(number) {
+    var result = 1;
+
+    for (var i = 1; i <= number; i++) {
+        result *= i;
+    }
+
+    return result;
+}
+
+var number = +prompt("Enter a number to calculate its factorial:");
+
+if (number >= 0 && Number.isInteger(number)) {
+    console.log("Factorial: " + factorial(number));
+}
+else {
+    console.log("Enter a non-negative integer");
+}
+
+
+function displayCounting(start, end) {
+    if (start <= end) {
+        for (var i = start; i <= end; i++) {
+            console.log(i);
+        }
+    }
+    else {
+        for (var i = start; i >= end; i--) {
+            console.log(i);
+        }
+    }
+}
+
+var start = +prompt("Enter starting number:");
+var end = +prompt("Enter ending number:");
+
+displayCounting(start, end);
+
+
+function calculateHypotenuse(base, perpendicular) {
+    function calculateSquare(number) {
+        return number * number;
+    }
+
+    var hypotenuse = Math.sqrt(
+        calculateSquare(base) + calculateSquare(perpendicular)
+    );
+
+    return hypotenuse;
+}
+
+var base = +prompt("Enter base:");
+var perpendicular = +prompt("Enter perpendicular:");
+
+console.log("Hypotenuse: " + calculateHypotenuse(base, perpendicular));
+
+
+function calculateArea(width, height) {
+    return width * height;
+}
+
+console.log("Area using values: " + calculateArea(5, 10));
+
+var width = +prompt("Enter rectangle width:");
+var height = +prompt("Enter rectangle height:");
+
+console.log("Area using variables: " + calculateArea(width, height));
+
+
+function checkPalindrome(word) {
+    var reversed = word.split("").reverse().join("");
+
+    if (word.toLowerCase() === reversed.toLowerCase()) {
+        return "It is a palindrome";
+    }
+    else {
+        return "It is not a palindrome";
+    }
+}
+
+var word = prompt("Enter a word:");
+
+console.log(checkPalindrome(word));
+
+
+function capitalizeWords(string) {
+    var words = string.split(" ");
+
+    for (var i = 0; i < words.length; i++) {
+        words[i] = words[i].charAt(0).toUpperCase() +
+                   words[i].slice(1);
+    }
+
+    return words.join(" ");
+}
+
+var string = "the quick brown fox";
+
+console.log(capitalizeWords(string));
+
+
+function findLongestWord(string) {
+    var words = string.split(" ");
+    var longestWord = words[0];
+
+    for (var i = 1; i < words.length; i++) {
+        if (words[i].length > longestWord.length) {
+            longestWord = words[i];
+        }
+    }
+
+    return longestWord;
+}
+
+var string = "Web Development Tutorial";
+
+console.log("Longest word: " + findLongestWord(string));
+
+
+function countLetter(string, letter) {
+    var count = 0;
+
+    for (var i = 0; i < string.length; i++) {
+        if (string.charAt(i) === letter) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+var string = "JSResourceS.com";
+var letter = "o";
+
+console.log("Occurrences: " + countLetter(string, letter));
+
+
+function calcCircumference(radius) {
+    var circumference = 2 * Math.PI * radius;
+
+    console.log("The circumference is " + circumference);
+}
+
+function calcArea(radius) {
+    var area = Math.PI * radius * radius;
+
+    console.log("The area is " + area);
+}
+
+var radius = +prompt("Enter the radius of the circle:");
+
+calcCircumference(radius);
+calcArea(radius);
+
+</script>
+</body>
+</html>
