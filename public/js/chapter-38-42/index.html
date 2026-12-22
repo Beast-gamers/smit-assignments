@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment 38-44</title>
+</head>
+<body>
+<script>
+
+//question 1
+
+function power(a, b) {
+    var result = 1;
+
+    for (var i = 1; i <= Math.abs(b); i++) {
+        result *= a;
+    }
+
+    if (b < 0) {
+        result = 1 / result;
+    }
+
+    return result;
+}
+
+var a = +prompt("Enter base number:");
+var b = +prompt("Enter power:");
+
+console.log("Result: " + power(a, b));
+
+
+//question 2
+
+function checkLeapYear(year) {
+    if (year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0)) {
+        return "It is a leap year";
+    }
+    else {
+        return "It is not a leap year";
+    }
+}
+
+var year = +prompt("Enter a year:");
+
+console.log(checkLeapYear(year));
+
+
+//question 3
+
+function calculateS(a, b, c) {
+    return (a + b + c) / 2;
+}
+
+function calculateArea(a, b, c) {
+    var s = calculateS(a, b, c);
+
+    if (a + b <= c || a + c <= b || b + c <= a) {
+        return "Invalid triangle";
+    }
+
+    return Math.sqrt(s * (s - a) * (s - b) * (s - c));
+}
+
+var sideA = +prompt("Enter first side:");
+var sideB = +prompt("Enter second side:");
+var sideC = +prompt("Enter third side:");
+
+console.log("Area of triangle: " + calculateArea(sideA, sideB, sideC));
+
+
+//question 4
+
+function calculateAverage(marks) {
+    return (marks[0] + marks[1] + marks[2]) / 3;
+}
+
+function calculatePercentage(marks) {
+    var total = marks[0] + marks[1] + marks[2];
+    return (total / 300) * 100;
+}
+
+function mainFunction() {
+    var marks = [];
+
+    marks[0] = +prompt("Enter marks for subject 1:");
+    marks[1] = +prompt("Enter marks for subject 2:");
+    marks[2] = +prompt("Enter marks for subject 3:");
+
+    console.log("Average marks: " + calculateAverage(marks));
+    console.log("Percentage: " + calculatePercentage(marks) + "%");
+}
+
+mainFunction();
+
+
+//question 5
+
+function customIndexOf(string, character) {
+    for (var i = 0; i < string.length; i++) {
+        if (string.charAt(i) === character) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+var string = prompt("Enter a string:");
+var character = prompt("Enter a character:");
+
+console.log("Index: " + customIndexOf(string, character));
+
+
+//question 6
+
+function removeVowels(sentence) {
+    var result = "";
+
+    for (var i = 0; i < sentence.length; i++) {
+        var character = sentence.charAt(i).toLowerCase();
+
+        if (
+            character !== "a" &&
+            character !== "e" &&
+            character !== "i" &&
+            character !== "o" &&
+            character !== "u"
+        ) {
+            result += sentence.charAt(i);
+        }
+    }
+
+    return result;
+}
+
+var sentence = prompt("Enter a sentence (maximum 25 characters):");
+
+console.log("Sentence without vowels: " + removeVowels(sentence));
+
+
+//question 7
+
+function countVowelPairs(text) {
+    var count = 0;
+
+    for (var i = 0; i < text.length - 1; i++) {
+        var pair = text.substring(i, i + 2).toLowerCase();
+
+        switch (pair) {
+            case "aa":
+            case "ae":
+            case "ai":
+            case "ao":
+            case "au":
+            case "ea":
+            case "ee":
+            case "ei":
+            case "eo":
+            case "eu":
+            case "ia":
+            case "ie":
+            case "ii":
+            case "io":
+            case "iu":
+            case "oa":
+            case "oe":
+            case "oi":
+            case "oo":
+            case "ou":
+            case "ua":
+            case "ue":
+            case "ui":
+            case "uo":
+            case "uu":
+                count++;
+                break;
+        }
+    }
+
+    return count;
+}
+
+var text = prompt("Enter a sentence:");
+
+console.log("Number of successive vowel occurrences: " + countVowelPairs(text));
+
+
+//question 8
+
+function convertToMeters(km) {
+    console.log("Distance in meters: " + (km * 1000));
+}
+
+function convertToFeet(km) {
+    console.log("Distance in feet: " + (km * 3280.84));
+}
+
+function convertToInches(km) {
+    console.log("Distance in inches: " + (km * 39370.1));
+}
+
+function convertToCentimeters(km) {
+    console.log("Distance in centimeters: " + (km * 100000));
+}
+
+var distance = +prompt("Enter distance between two cities in kilometers:");
+
+convertToMeters(distance);
+convertToFeet(distance);
+convertToInches(distance);
+convertToCentimeters(distance);
+
+
+//question 9
+
+function calculateOvertime(hours) {
+    if (hours > 40) {
+        return (hours - 40) * 12;
+    }
+    else {
+        return 0;
+    }
+}
+
+var hours = +prompt("Enter total hours worked:");
+
+console.log("Overtime pay: Rs. " + calculateOvertime(hours));
+
+
+//question 10
+
+var amount = +prompt("Enter amount to withdraw:");
+
+if (amount >= 0 && amount % 10 === 0) {
+    var hundredNotes = Math.floor(amount / 100);
+    amount = amount % 100;
+
+    var fiftyNotes = Math.floor(amount / 50);
+    amount = amount % 50;
+
+    var tenNotes = Math.floor(amount / 10);
+
+    console.log("You will have " + hundredNotes + " hundred notes");
+    console.log(fiftyNotes + " fifty notes");
+    console.log(tenNotes + " ten notes");
+}
+else {
+    console.log("Enter a valid amount divisible by 10");
+}
+
+</script>
+</body>
+</html>

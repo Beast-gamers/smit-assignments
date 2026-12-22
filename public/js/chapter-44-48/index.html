@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment 43-48</title>
+</head>
+<body>
+<script>
+
+document.body.innerHTML = "";
+
+var style = document.createElement("style");
+style.textContent = `
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    h2 {
+        margin-top: 35px;
+    }
+    .mobile-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .mobile-card {
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+    .mobile-card img {
+        width: 100px;
+        height: 150px;
+        object-fit: contain;
+        cursor: pointer;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 600px;
+    }
+    th, td {
+        border: 1px solid #999;
+        padding: 10px;
+        text-align: left;
+    }
+    button {
+        padding: 6px 12px;
+        cursor: pointer;
+    }
+    #hoverImage {
+        width: 300px;
+        cursor: pointer;
+    }
+    #counter {
+        font-size: 30px;
+        margin: 15px;
+    }
+`;
+
+document.head.appendChild(style);
+
+
+//question 1
+
+var heading1 = document.createElement("h2");
+heading1.textContent = "Question 1: Alert on Link Click";
+document.body.appendChild(heading1);
+
+var link = document.createElement("a");
+link.href = "#";
+link.textContent = "Click Here";
+
+link.addEventListener("click", function(event) {
+    event.preventDefault();
+    alert("You clicked on the link!");
+});
+
+document.body.appendChild(link);
+
+
+//question 2
+
+var heading2 = document.createElement("h2");
+heading2.textContent = "Question 2: Mobile Phone Lookup";
+document.body.appendChild(heading2);
+
+var mobileContainer = document.createElement("div");
+mobileContainer.className = "mobile-container";
+
+function createPhoneImage(color, screenColor) {
+    var svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="180" viewBox="0 0 120 180">
+            <rect x="20" y="3" width="80" height="174" rx="12" fill="${color}" stroke="#333" stroke-width="2"/>
+            <rect x="26" y="19" width="68" height="140" rx="4" fill="${screenColor}"/>
+            <circle cx="60" cy="168" r="4" fill="#ddd"/>
+            <rect x="48" y="9" width="24" height="3" rx="2" fill="#777"/>
+            <circle cx="60" cy="32" r="7" fill="#fff" opacity=".8"/>
+            <rect x="35" y="48" width="50" height="5" rx="2" fill="#fff" opacity=".8"/>
+            <rect x="35" y="60" width="50" height="5" rx="2" fill="#fff" opacity=".8"/>
+            <rect x="35" y="80" width="20" height="20" rx="4" fill="#fff" opacity=".7"/>
+            <rect x="65" y="80" width="20" height="20" rx="4" fill="#fff" opacity=".7"/>
+            <rect x="35" y="110" width="20" height="20" rx="4" fill="#fff" opacity=".7"/>
+            <rect x="65" y="110" width="20" height="20" rx="4" fill="#fff" opacity=".7"/>
+        </svg>
+    `;
+
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+var phones = [
+    {
+        name: "iPhone 6 Plus",
+        color: "#222",
+        screen: "#536b9b"
+    },
+    {
+        name: "Samsung Galaxy S6",
+        color: "#555",
+        screen: "#248d9a"
+    },
+    {
+        name: "Nokia Lumia",
+        color: "#ddd",
+        screen: "#aaa"
+    },
+    {
+        name: "Huawei P8",
+        color: "#333",
+        screen: "#444"
+    }
+];
+
+for (var i = 0; i < phones.length; i++) {
+    var card = document.createElement("div");
+    card.className = "mobile-card";
+
+    var image = document.createElement("img");
+    image.src = createPhoneImage(phones[i].color, phones[i].screen);
+    image.alt = phones[i].name;
+
+    image.addEventListener("click", function() {
+        alert("Thanks for purchasing a phone from us!");
+    });
+
+    var name = document.createElement("p");
+    name.textContent = phones[i].name;
+
+    card.appendChild(image);
+    card.appendChild(name);
+    mobileContainer.appendChild(card);
+}
+
+document.body.appendChild(mobileContainer);
+
+
+//question 3
+
+var heading3 = document.createElement("h2");
+heading3.textContent = "Question 3: Student Records";
+document.body.appendChild(heading3);
+
+var students = [
+    ["Jhone", 10],
+    ["Doe", 9],
+    ["Mark", 10],
+    ["James", 8],
+    ["Ali", 11],
+    ["Ahmed", 9],
+    ["Sara", 10],
+    ["Fatima", 8],
+    ["Usman", 12],
+    ["Ayesha", 11]
+];
+
+var table = document.createElement("table");
+
+var headerRow = document.createElement("tr");
+
+var headers = ["Index", "Name", "Class", "Action"];
+
+for (var i = 0; i < headers.length; i++) {
+    var th = document.createElement("th");
+    th.textContent = headers[i];
+    headerRow.appendChild(th);
+}
+
+table.appendChild(headerRow);
+
+function displayStudents() {
+    while (table.rows.length > 1) {
+        table.deleteRow(1);
+    }
+
+    for (var i = 0; i < students.length; i++) {
+        var row = document.createElement("tr");
+
+        var indexCell = document.createElement("td");
+        indexCell.textContent = i;
+
+        var nameCell = document.createElement("td");
+        nameCell.textContent = students[i][0];
+
+        var classCell = document.createElement("td");
+        classCell.textContent = students[i][1];
+
+        var actionCell = document.createElement("td");
+
+        var deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function() {
+            var rowIndex = this.parentNode.parentNode.rowIndex - 1;
+
+            students.splice(rowIndex, 1);
+
+            displayStudents();
+        });
+
+        actionCell.appendChild(deleteButton);
+
+        row.appendChild(indexCell);
+        row.appendChild(nameCell);
+        row.appendChild(classCell);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+    }
+}
+
+displayStudents();
+
+document.body.appendChild(table);
+
+
+//question 4
+
+var heading4 = document.createElement("h2");
+heading4.textContent = "Question 4: Image Mouseover and Mouseout";
+document.body.appendChild(heading4);
+
+var hoverImage = document.createElement("img");
+hoverImage.id = "hoverImage";
+
+var firstImage = createPhoneImage("#222", "#536b9b");
+var secondImage = createPhoneImage("#444", "#d17a28");
+
+hoverImage.src = firstImage;
+
+hoverImage.addEventListener("mouseover", function() {
+    hoverImage.src = secondImage;
+});
+
+hoverImage.addEventListener("mouseout", function() {
+    hoverImage.src = firstImage;
+});
+
+document.body.appendChild(hoverImage);
+
+
+//question 5
+
+var heading5 = document.createElement("h2");
+heading5.textContent = "Question 5: Counter";
+document.body.appendChild(heading5);
+
+var counter = 0;
+
+var counterDisplay = document.createElement("div");
+counterDisplay.id = "counter";
+counterDisplay.textContent = counter;
+
+document.body.appendChild(counterDisplay);
+
+var increaseButton = document.createElement("button");
+increaseButton.textContent = "Increase";
+
+increaseButton.addEventListener("click", function() {
+    counter++;
+    counterDisplay.textContent = counter;
+});
+
+var decreaseButton = document.createElement("button");
+decreaseButton.textContent = "Decrease";
+
+decreaseButton.addEventListener("click", function() {
+    counter--;
+    counterDisplay.textContent = counter;
+});
+
+document.body.appendChild(increaseButton);
+document.body.appendChild(decreaseButton);
+
+</script>
+</body>
+</html>
